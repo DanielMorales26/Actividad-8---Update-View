@@ -1,19 +1,18 @@
 from django import forms
-from .models import EstudianteAutorizador, Articulo, Comentario
+from .models import Estudiante, Articulo, Comentario
 
-# Formularios de administración si los necesitas (opcional)
-# class EstudianteAutorizadorForm(forms.ModelForm):
-#     class Meta:
-#         model = EstudianteAutorizador
-#         fields = '__all__'
-
-# Formulario para crear artículos (visible para cualquier visitante)
 class ArticuloForm(forms.ModelForm):
     class Meta:
         model = Articulo
-        fields = ['titulo', 'contenido', 'autor']  # solo estos campos
+        fields = ['titulo', 'contenido', 'autor']
 
-# Formulario para agregar comentarios
+
+class EstudianteForm(forms.ModelForm):
+    class Meta:
+        model = Estudiante
+        fields = ['nombre', 'correo', 'carrera']
+
+
 class ComentarioForm(forms.ModelForm):
     class Meta:
         model = Comentario

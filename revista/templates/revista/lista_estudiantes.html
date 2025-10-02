@@ -1,0 +1,12 @@
+{% extends "revista/base.html" %}
+{% block content %}
+  <h2>Lista de Estudiantes</h2>
+  <ul>
+    {% for estudiante in estudiantes %}
+      <li>{{ estudiante.nombre }} - {{ estudiante.correo }} - {{ estudiante.carrera }}</li>
+    {% empty %}
+      <li>No hay estudiantes registrados.</li>
+    {% endfor %}
+  </ul>
+  <a href="{% url 'crear_estudiante' %}">Agregar estudiante</a>
+{% endblock %}

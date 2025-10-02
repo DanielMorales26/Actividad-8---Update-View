@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Listado de Artículos</h1>
+<table border="1">
+    <tr>
+        <th>Título</th>
+        <th>Acciones</th>
+    </tr>
+    {% for articulo in articulos %}
+    <tr>
+        <td>{{ articulo.titulo }}</td>
+        <td>
+            <a href="{% url 'detalle_articulo' articulo.pk %}">Ver</a> |
+            <a href="{% url 'editar_articulo' articulo.pk %}">Editar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

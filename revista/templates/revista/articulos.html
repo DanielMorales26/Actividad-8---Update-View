@@ -10,7 +10,8 @@
     <div class="card-body">
       <h5 class="card-title">{{ articulo.titulo }}</h5>
       <p class="card-text">{{ articulo.contenido|truncatewords:30 }}</p>
-      <a href="{% url 'detalle_articulo' articulo.id %}" class="btn btn-info">Leer más</a>
+      <a href="{% url 'detalle_articulo' articulo.id %}" class="btn btn-info">Ver</a>
+      <a href="{% url 'editar_articulo' articulo.id %}" class="btn btn-warning">Editar</a>
     </div>
   </div>
 {% empty %}
